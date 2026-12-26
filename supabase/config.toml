@@ -1,0 +1,3 @@
+# The contact form is public, so visitors do not sign in to use it.
+[functions.contact]
+verify_jwt = false
