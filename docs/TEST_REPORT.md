@@ -15,11 +15,11 @@ All browser checks ran in desktop Chromium, with phone and tablet sizes set by w
 | Contact form in live mode with a simulated database: pending, success only after the database confirms, error otherwise | Pass |
 | Form stays in preview mode while any privacy contact detail is missing | Pass |
 | Database rules on a local PostgreSQL 16 copy: public locked out, same-day repeats stored once, 100 an hour limit, 24-month deletion | Pass |
-| Redirect rules cover all three aliases on HTTP and HTTPS | Rules checked, not run on Netlify |
+| Site works in a subfolder, as at GitHub's temporary address: pages, links, photos, fonts and contact topics | Pass |
 | Single-file preview opens with no internet connection needed | Pass |
 
 ## Not tested
 - Safari on iPhone and Chrome on Android. No real devices were available.
 - A person using a screen reader. Only the automated scan was run.
 - The real Supabase project, including the daily cleanup timer. The project does not exist yet.
-- Netlify, GoDaddy DNS, certificates and live redirects.
+- GoDaddy DNS, certificates and forwarding.

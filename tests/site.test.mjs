@@ -43,12 +43,10 @@ test('every internal link and asset resolves, and unknown pages give 404', async
   for (const u of ['/nope', '/%2e%2e/package.json', '/%00', '/%E0%A4%A']) assert.equal((await fetch(base + u)).status, 404, u);
 });
 
-test('redirect rules cover each alias on HTTP and HTTPS and keep the path', async () => {
-  const lines = (await read('dist/_redirects')).trim().split('\n');
-  assert.equal(lines.length, 6);
-  for (const h of ['www.restitutioned.com', 'restitutioneducation.com', 'www.restitutioneducation.com']) {
-    for (const s of ['http', 'https']) assert.ok(lines.includes(`${s}://${h}/* https://restitutioned.com/:splat 301!`));
-  }
+test('pages carry the security rules and stay out of search until launch', async () => {
+  const html = await (await fetch(base)).text();
+  assert.match(html, /http-equiv="Content-Security-Policy" content="default-src 'none'/);
+  assert.equal(html.includes('content="noindex"'), !config.launched);
 });
 
 test('the form goes live only with a database address and complete contact details', () => {

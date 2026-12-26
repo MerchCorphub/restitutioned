@@ -1,38 +1,38 @@
 # Hosting and database setup
 
-Nothing here is switched on yet. Each part has one job:
+| Part | Job |
+|---|---|
+| GitHub | Holds the website files, and GitHub Pages delivers the website |
+| Supabase | Stores contact requests and runs the contact form's server side |
+| GoDaddy | Holds both domain names and their DNS records |
 
-| Part | Job | Account |
-|---|---|---|
-| GitHub | Holds the website files and their history | MerchCorphub |
-| Netlify | Delivers the website and updates it when GitHub changes | To be opened by the owner |
-| Supabase | Stores contact requests and runs the contact form's server side | Existing organization, new project |
-| GoDaddy | Holds both domain names and their DNS records | Existing |
+GitHub Pages is free for a public repository. Its terms say it is [not to be used as free hosting to run an online business](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). This site takes no payments or registrations. Move it to another host before it does. The files work on any static host.
 
-**Why not GitHub alone?** GitHub's own hosting, GitHub Pages, serves files only. It cannot store contact requests. Its terms also say it is [not meant to be used as free hosting to run an online business](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), and it has no setting to send RestitutionEducation.com to the primary site page by page.
+## 1. Turn on GitHub Pages (once)
+1. In the repository, open **Settings**, then **Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. The next change saved to `main` publishes the site at `https://merchcorphub.github.io/restitutioned/`. To publish at once, open **Actions**, **Website**, **Run workflow**.
 
-## Costs seen on 26 December 2026
-- **Supabase:** a paid organization is charged from about [$10 a month for each added project](https://supabase.com/docs/guides/platform/billing-faq).
-- **Netlify:** the [free plan](https://www.netlify.com/pricing.md) has 300 credits, and each live update uses 15. The next plan is $9 a month. Confirm at sign-up that the free plan fits a business site.
+Every later change to `main` is tested, then published. If a test fails, the live site stays as it was.
 
-## 1. Supabase
-1. Create a project named `restitutioned`. Keep it separate from your other projects.
+The temporary address is open to anyone who has it. Pages ask search engines not to list them until `launched` is set to `true` in `site.config.mjs`.
+
+## 2. Domains
+Follow `GODADDY.md` when launch is approved.
+
+## 3. Supabase
+1. Create a project named `restitutioned`, separate from your other projects. A paid organization is charged from about [$10 a month for each added project](https://supabase.com/docs/guides/platform/billing-faq).
 2. Apply the two files in `supabase/migrations/`, in order. They create a locked-down table, a do-not-email list and a daily cleanup.
 3. Deploy the function in `supabase/functions/contact/` with JWT checking off, as `supabase/config.toml` says. Visitors do not sign in.
 4. Run the Supabase security advisor. "RLS enabled, no policy" notices on both tables are expected, because the public has no access.
 
 No password or secret key goes in GitHub. Supabase gives the function its key privately.
 
-## 2. Netlify
-1. Sign up and choose **Add new project**, then import `MerchCorphub/restitutioned` from GitHub.
-2. Keep the settings it reads from `netlify.toml`.
-3. Review the site at the temporary `.netlify.app` address.
-4. Follow `GODADDY.md` when you approve launch.
-
-## 3. Turn on the contact form
+## 4. Turn on the contact form
 1. In `site.config.mjs`, fill in every `privacy` entry and set `contactEndpoint` to the function's address.
 2. Save to GitHub. The preview label disappears when both are complete.
-3. Send a test request from the live site and confirm it appears in the `contact_requests` table.
+3. The form accepts requests from `https://restitutioned.com`. To test it earlier, set the function's `CONTACT_TEST_ORIGIN` setting to `https://merchcorphub.github.io`, and remove it afterward.
+4. Send a test request and confirm it appears in the `contact_requests` table.
 
 ## Looking after requests
 - **Read them:** Supabase, Table Editor, `contact_requests`. No alert email is sent, so someone must check. Mark `answered_at` after replying.

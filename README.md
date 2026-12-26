@@ -6,7 +6,7 @@ Nine pages for Merch Corporation's education programs. It needs Node 20 or newer
 - **Check it:** `npm test`
 - **Put it online:** `hosting/HOSTING.md`, then `hosting/GODADDY.md`
 
-It is not public yet. `launched: false` in `site.config.mjs` asks search engines not to list it. Change it to `true` when the owner approves launch.
+Search engines are asked not to list it: `launched: false` in `site.config.mjs`. Change it to `true` when the owner approves launch.
 
 ## Where things are
 - `src/content.mjs`: all page wording, including the privacy policy

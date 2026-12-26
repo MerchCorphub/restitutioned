@@ -17,7 +17,7 @@ const config = {
     contactName: '', // person or role, e.g. 'Privacy Coordinator'
     contactEmail: '', // a monitored inbox
     mailingAddress: '', // postal address for Merch Corporation
-    hostingCompany: '', // the company that serves the website
+    hostingCompany: 'GitHub', // the company that serves the website
   },
 };
 export default config;

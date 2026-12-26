@@ -23,30 +23,28 @@ const photo = (name, sizes, eager) => {
   return `<picture><source type="image/webp" srcset="${set}" sizes="${sizes}"><img src="/assets/images/${name}.jpg" alt="${photos[name]}" width="1200" height="${name === 'consultation' ? 772 : 800}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
 };
 const live = isLive(config);
-const ctx = { config, photo, privacy: config.privacy, live, endpoint: config.contactEndpoint };
+// GitHub's temporary address keeps the site in a folder, such as /restitutioned.
+const base = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
+const rebase = (text) => (base ? text
+  .replace(/(href|src)="\/(?!\/)/g, `$1="${base}/`)
+  .replace(/srcset="([^"]*)"/g, (_, set) => `srcset="${set.replace(/(^|, )\//g, `$1${base}/`)}"`)
+  .replace(/url\(\/assets/g, `url(${base}/assets`) : text);
+// GitHub Pages cannot send security headers, so the rules travel in the page.
+const connect = live ? `'self' ${new URL(config.contactEndpoint).origin}` : "'self'";
+const csp = `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src ${connect}; form-action 'self'; base-uri 'none'`;
+const ctx = { config, photo, privacy: config.privacy, live, endpoint: config.contactEndpoint, csp };
 
 for (const page of [...pages, notFound]) {
   const file = page.path === '/' ? 'index' : page.path.slice(1);
-  await writeFile(`${dist}${file}.html`, document(page, ctx));
+  await writeFile(`${dist}${file}.html`, rebase(document(page, ctx)));
 }
 await cp(`${root}src/images`, `${dist}assets/images`, { recursive: true });
 await cp(`${root}src/fonts`, `${dist}assets/fonts`, { recursive: true });
 await cp(`${root}src/logo-mark.svg`, `${dist}assets/logo-mark.svg`);
-await cp(`${root}src/site.css`, `${dist}assets/site.css`);
+await writeFile(`${dist}assets/site.css`, rebase(await readFile(`${root}src/site.css`, 'utf8')));
 await cp(`${root}src/scripts/site.js`, `${dist}assets/site.js`);
 await writeFile(`${dist}robots.txt`, config.launched ? `User-agent: *\nAllow: /\nSitemap: ${config.origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 await writeFile(`${dist}sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${config.origin}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
-
-// Netlify reads these two files. Other static hosts ignore them.
-const connect = live ? `'self' ${new URL(config.contactEndpoint).origin}` : "'self'";
-await writeFile(`${dist}_headers`, `/*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src ${connect}; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-`);
-const aliases = ['www.restitutioned.com', 'restitutioneducation.com', 'www.restitutioneducation.com'];
-await writeFile(`${dist}_redirects`, `${aliases.flatMap((h) => ['http', 'https'].map((s) => `${s}://${h}/* ${config.origin}/:splat 301!`)).join('\n')}\n`);
 
 // Single-file preview: same pages, opened from a file with # addresses.
 const dataUri = async (path, type) => `data:${type};base64,${(await readFile(path)).toString('base64')}`;

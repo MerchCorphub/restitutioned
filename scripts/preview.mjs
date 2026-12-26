@@ -11,15 +11,15 @@ const types = {
   '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
 };
 
+const base = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
+
 export const createPreview = () => createServer(async (req, res) => {
-  const headers = Object.fromEntries((await readFile(`${dist}/_headers`, 'utf8')).split('\n').slice(1).filter(Boolean)
-    .map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
   let path = '/404';
-  try { path = decodeURIComponent(req.url.split('?')[0]); } catch { /* shown as not found */ }
+  try { path = decodeURIComponent(req.url.split('?')[0]).replace(base, '') || '/'; } catch { /* shown as not found */ }
   const file = resolve(`${dist}${path === '/' ? '/index.html' : extname(path) ? path : `${path}.html`}`);
   const ok = path !== '/404' && file.startsWith(dist + sep) && !file.includes('\0') && (await stat(file).catch(() => null))?.isFile();
   const target = ok ? file : `${dist}/404.html`;
-  res.writeHead(ok ? 200 : 404, { ...headers, 'Content-Type': types[extname(target)] || 'application/octet-stream' });
+  res.writeHead(ok ? 200 : 404, { 'Content-Type': types[extname(target)] || 'application/octet-stream' });
   res.end(await readFile(target));
 });
 
