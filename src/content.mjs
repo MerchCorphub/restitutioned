@@ -184,6 +184,16 @@ ${more('/partners', 'Host or sponsor a class')}`,
 ${btn('/contact?topic=general', 'Contact us')}`,
   },
   {
+    path: '/rxplan',
+    title: 'Rxplan demo: restitution planning workspace | RestitutionEd™',
+    description: 'Try a demo of Rxplan, a restitution planning workspace for attorneys. Every person, case and figure in it is fictional.',
+    // The app fills the page, so this page has no footer. Its files are in src/rxplan/.
+    app: true,
+    body: ({ offline }) => `
+<div class="app-bar"><h1>Rxplan <span>Demo</span></h1><p>Every person, case and figure is fictional, including the sample fee. Nothing is saved or sent. Please do not enter real case details. No legal advice. <a href="/privacy">Disclosures</a></p></div>
+${offline ? '<div class="content"><p class="note">The Rxplan demo opens on the website. It is not part of this preview file.</p></div>' : '<iframe src="/assets/rxplan/index.html" title="Rxplan demo workspace"></iframe>'}`,
+  },
+  {
     path: '/contact',
     title: 'Contact | RestitutionEd™',
     description: 'Request information about attorney education, community classes, hosting or sponsorship.',

@@ -13,5 +13,6 @@
 | `src/logo-mark.svg`, `src/logo-full.svg` | Editable logo | Book and sunrise mark from the prototype |
 | `src/fonts/source-serif-4.woff2` | Heading font | Source Serif 4, SIL Open Font License |
 | `src/fonts/source-sans-3.woff2` | Body font | Source Sans 3, SIL Open Font License |
+| `src/rxplan/figtree.woff2` | Rxplan demo font | Figtree, SIL Open Font License |
 
 The fonts are stored with the site, so visitors make no requests to a font company. Georgia and Arial are the fallbacks.

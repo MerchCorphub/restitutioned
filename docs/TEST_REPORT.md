@@ -18,6 +18,14 @@ All browser checks ran in desktop Chromium, with phone and tablet sizes set by w
 | Site works in a subfolder, as at GitHub's temporary address: pages, links, photos, fonts and contact topics | Pass |
 | Single-file preview opens with no internet connection needed | Pass |
 
+## Rxplan page, added 31 December 2026
+
+| Check | Result |
+|---|---|
+| Every demo screen opens in each of the four roles, in a subfolder, with no console errors or outside requests | Pass |
+| Demo styles and charts show under the site's security rules, which are unchanged on every other page | Pass |
+| No sideways scrolling on the home, Rxplan and contact pages at 7 widths from 320 to 1440 px | Pass |
+
 ## Not tested
 - Safari on iPhone and Chrome on Android. No real devices were available.
 - A person using a screen reader. Only the automated scan was run.

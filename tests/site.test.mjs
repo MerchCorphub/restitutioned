@@ -16,8 +16,8 @@ before(async () => {
 });
 after(() => server.close());
 
-test('nine pages load directly with unique titles, descriptions and one h1', async () => {
-  assert.equal(pages.length, 9);
+test('ten pages load directly with unique titles, descriptions and one h1', async () => {
+  assert.equal(pages.length, 10);
   const seen = new Set();
   for (const p of pages) {
     const res = await fetch(base + p.path);
@@ -47,6 +47,17 @@ test('pages carry the security rules and stay out of search until launch', async
   const html = await (await fetch(base)).text();
   assert.match(html, /http-equiv="Content-Security-Policy" content="default-src 'none'/);
   assert.equal(html.includes('content="noindex"'), !config.launched);
+});
+
+test('the Rxplan demo is framed only on its page and works under the site rules', async () => {
+  const framed = [];
+  for (const p of pages) if ((await (await fetch(base + p.path)).text()).includes("frame-src 'self'")) framed.push(p.path);
+  assert.deepEqual(framed, ['/rxplan']);
+  const at = `${base}/assets/rxplan/`;
+  const html = await (await fetch(`${at}index.html`)).text();
+  for (const [, file] of html.matchAll(/(?:href|src)="([^"#]+)"/g)) assert.equal((await fetch(at + file)).status, 200, file);
+  assert.equal((await fetch(`${at}figtree.woff2`)).status, 200);
+  assert.doesNotMatch(html + await (await fetch(`${at}app.js`)).text(), /\sstyle="|https?:/);
 });
 
 test('the form goes live only with a database address and complete contact details', () => {

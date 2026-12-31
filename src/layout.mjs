@@ -3,6 +3,7 @@ const nav = [
   ['/attorney-cle', 'Attorney CLE'],
   ['/community', 'Community Classes'],
   ['/about', 'About'],
+  ['/rxplan', 'Rxplan'],
   ['/contact', 'Contact Us'],
 ];
 const section = { '/readiness': '/community', '/management': '/community' };
@@ -25,7 +26,7 @@ export const footer = `<footer class="site-footer">
 </footer>`;
 
 export const main = (page, ctx) => {
-  if (page.home) return page.body(ctx);
+  if (page.home || page.app) return page.body(ctx);
   const { tag, h1, text, photo, action } = page.lead;
   const img = photo ? ctx.photo(photo, '(max-width:900px) 100vw, 46vw', true) : '';
   return `<div class="page-lead${img ? ' has-photo' : ''}"><div class="lead-copy"><p class="tag">${tag}</p><h1>${h1}</h1><p class="lead">${text}</p>${action}</div>${img ? `<div class="lead-photo">${img}</div>` : ''}</div>
@@ -39,7 +40,7 @@ export const document = (page, ctx) => {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="${ctx.csp}">
+<meta http-equiv="Content-Security-Policy" content="${ctx.csp}${page.app ? "; frame-src 'self'" : ''}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)}</title>
@@ -58,10 +59,10 @@ ${index ? '' : '<meta name="robots" content="noindex">\n'}${page.hidden ? '' : `
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body${page.app ? ' class="app-page"' : ''}>
 ${header(page.path)}
 <main id="main" tabindex="-1">${main(page, ctx)}</main>
-${footer}
+${page.app ? '' : footer}
 </body>
 </html>
 `;

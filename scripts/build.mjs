@@ -1,4 +1,4 @@
-// Builds the nine pages into dist/, plus a single-file preview in preview/.
+// Builds the ten pages into dist/, plus a single-file preview in preview/.
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import config, { isLive } from '../site.config.mjs';
@@ -43,6 +43,10 @@ await cp(`${root}src/fonts`, `${dist}assets/fonts`, { recursive: true });
 await cp(`${root}src/logo-mark.svg`, `${dist}assets/logo-mark.svg`);
 await writeFile(`${dist}assets/site.css`, rebase(await readFile(`${root}src/site.css`, 'utf8')));
 await cp(`${root}src/scripts/site.js`, `${dist}assets/site.js`);
+// The Rxplan demo. frame.js explains why its inline styles are renamed.
+await cp(`${root}src/rxplan`, `${dist}assets/rxplan`, { recursive: true });
+const app = await readFile(`${root}src/rxplan/app.js`, 'utf8');
+await writeFile(`${dist}assets/rxplan/app.js`, app.replaceAll(' style="', ' data-css="'));
 await writeFile(`${dist}robots.txt`, config.launched ? `User-agent: *\nAllow: /\nSitemap: ${config.origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 await writeFile(`${dist}sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${config.origin}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 
@@ -80,7 +84,7 @@ await mkdir(`${root}preview`, { recursive: true });
 await writeFile(`${root}preview/RestitutionEd_Preview.html`, `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>RestitutionEd™</title><style>${css}</style></head><body>
 ${offline(header(''))}<main id="main" tabindex="-1"></main>${offline(footer)}
-${[...pages, notFound].map((p) => `<template data-path="${p.path}" data-title="${attr(p.title)}">${offline(main(p, ctx))}</template>`).join('\n')}
+${[...pages, notFound].map((p) => `<template data-path="${p.path}" data-title="${attr(p.title)}">${offline(main(p, { ...ctx, offline: true }))}</template>`).join('\n')}
 <script>${await readFile(`${root}src/scripts/site.js`, 'utf8')}</script><script>${router}</script></body></html>
 `);
 console.log(`Built ${pages.length} pages. Contact form: ${live ? 'live' : 'preview mode'}.${missing.length ? ` Photos still to add: ${missing.join(', ')}.` : ''}`);
