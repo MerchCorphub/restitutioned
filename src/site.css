@@ -123,6 +123,16 @@ main:focus{outline:none}
 .site-footer ul{display:flex;flex-wrap:wrap;gap:.3rem 3rem;list-style:none}
 .site-footer a{color:#fff;display:inline-block;padding:.5rem 0}
 
+.app-page{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.app-page .site-header{padding-block:.7rem}
+.app-page main{flex:1 0 30rem;display:flex;flex-direction:column}
+.app-page iframe{flex:1;display:block;width:100%;border:0}
+.app-bar{display:flex;align-items:baseline;gap:.3rem 1.4rem;background:#ffe9b8;padding:.55rem var(--gutter);font-size:1rem;line-height:1.4}
+.app-bar h1{font-size:1.35rem;white-space:nowrap}
+.app-bar span{font:700 .85rem var(--sans)}
+.app-bar p{margin:0}
+.app-bar a{color:var(--navy)}
+
 @media(max-width:1050px){
   .sessions{grid-template-columns:1fr 1fr}
   .js #menu-button{display:block}
@@ -144,6 +154,7 @@ main:focus{outline:none}
   .brand{flex:1 1 0;min-width:min-content}
   .mark{width:min(2.1rem,11vw)}.brand{gap:.5rem}
   .wordmark{font-size:min(1.4rem,8.5vw)}.institute{font-size:.78rem}.powered{font-size:.75rem}
+  .app-bar{display:block;font-size:.875rem}
   .hero{display:block;min-height:0}
   .hero-photo{position:relative;inset:auto;aspect-ratio:1.55}
   .hero-photo::after{background:linear-gradient(0deg,var(--deep),transparent 26%)}
