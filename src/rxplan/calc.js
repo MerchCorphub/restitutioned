@@ -38,6 +38,14 @@ const Calc = (() => {
 
   const installment = h => (h.wage + h.business) - (h.housing + h.other) - h.debt - h.reserve;
 
+  // What the household could pay: monthly surplus over the remaining term plus money it owns.
+  // Conditional, hypothetical, borrowed and restricted money never counts.
+  function capability(h, f, order) {
+    const income = h.wage + h.business, left = cents(installment(h)), own = f.owned + f.joint;
+    const total = cents(own + Math.max(0, left) * order.months);
+    return { income, spend: cents(income - left), left, own, total, gap: cents(Math.max(0, order.balance - total)) };
+  }
+
   // Only the eligible net increase above baseline counts, capped at what is still owed.
   const participation = ({ pct, baseline, actual, remaining }) =>
     Math.max(0, Math.min(remaining, Math.max(0, actual - baseline) * pct / 100));
@@ -81,6 +89,6 @@ const Calc = (() => {
     }
     return t;
   }
-  return { cents, schedule, hybrid, maxImmediate, installment, participation, pv, stress, funding };
+  return { cents, schedule, hybrid, maxImmediate, installment, capability, participation, pv, stress, funding };
 })();
 if (typeof module !== 'undefined') module.exports = Calc;
