@@ -6,8 +6,8 @@ const OFFER_TYPES = {
 };
 const SOURCE_TYPES = { owned: 'Owned', joint: 'Joint', borrowed: 'Borrowed', restricted: 'Restricted', conditional: 'Conditional', hypothetical: 'Hypothetical' };
 const ROLES = {
-  counsel: { name: 'Casey Park', label: 'Counsel', screens: ['cases','case','intake','evidence','funding','exposure','treasury','strategies','stress','verification','review','reports','monitoring'] },
-  financial: { name: 'Jordan Hale', label: 'Financial reviewer', screens: ['cases','case','intake','evidence','funding','exposure','treasury','strategies','stress','verification','reports','monitoring'] },
+  counsel: { name: 'Casey Park', label: 'Counsel', screens: ['cases','case','intake','capability','evidence','funding','exposure','treasury','strategies','stress','verification','review','reports'] },
+  financial: { name: 'Jordan Hale', label: 'Financial reviewer', screens: ['cases','case','intake','capability','evidence','funding','exposure','treasury','strategies','stress','verification','reports'] },
   client: { name: 'Sample client', label: 'Client', screens: ['intake','reports'] },
   admin: { name: 'Morgan Diaz', label: 'Firm administrator', screens: ['admin'] }
 };
@@ -21,8 +21,9 @@ const seed = () => ({
     sources: [{ id: 's1', name: 'Family pledge', type: 'conditional', owner: 'Relative of client', amount: 100000, onReject: 0, securitiesOk: false, permitted: 'Settlement payment only', restrictions: 'Paid only for full resolution of the balance', repayment: 'None stated', debtCost: 0, expiry: '2027-03-31', status: 'Proposed', evidence: 'e3', sameAs: '' }],
     evidence: [
       { id: 'e1', name: 'Restitution order', kind: 'Order', date: '2024-02-12', owner: 'Counsel', expiry: '', status: 'Pending', versions: [{ v: 1, date: '2026-11-18', note: 'Scan, page 3 missing', balance: '$446,000.00' }, { v: 2, date: '2026-12-09', note: 'Complete copy, not yet checked', balance: '$446,000.00' }] },
-      { id: 'e2', name: 'Payment ledger', kind: 'Payment ledger', date: '2026-12-01', owner: 'Client', expiry: '', status: 'Pending', versions: [{ v: 1, date: '2026-12-02', note: 'Client copy', balance: '$446,000.00' }] },
-      { id: 'e3', name: 'Family pledge letter', kind: 'Source record', date: '2026-12-10', owner: 'Relative of client', expiry: '2027-03-31', status: 'Unverified', versions: [{ v: 1, date: '2026-12-10', note: 'Unsigned draft', balance: '$100,000.00' }] }
+      { id: 'e2', name: 'Balance statement', kind: 'Balance record', date: '2026-12-01', owner: 'Client', expiry: '', status: 'Pending', versions: [{ v: 1, date: '2026-12-02', note: 'Client copy', balance: '$446,000.00' }] },
+      { id: 'e3', name: 'Family pledge letter', kind: 'Source record', date: '2026-12-10', owner: 'Relative of client', expiry: '2027-03-31', status: 'Unverified', versions: [{ v: 1, date: '2026-12-10', note: 'Unsigned draft', balance: '$100,000.00' }] },
+      { id: 'e4', proof: true, name: 'Income and expense records', kind: 'Financial record', date: '2026-12-05', owner: 'Client', expiry: '', status: 'Pending', versions: [{ v: 1, date: '2026-12-05', note: 'Pay stubs, bank statements and bills', balance: '' }] }
     ],
     offers: [
       { id: 'o1', type: 'cash', name: 'Cash proposal', amount: 100000 },
@@ -38,13 +39,7 @@ const seed = () => ({
     ],
     legal: ['Can the court accept less than the full balance, and who must agree?', 'Does the order carry interest, and from what date?', 'What survives the end of supervision?'],
     disputed: ['Whether side income of $450 a month is regular.'],
-    notes: 'Fictional counsel note: ask the donor to confirm the condition before anyone mentions the pledge outside the firm.',
-    ledger: [
-      { id: 'p1', due: '2026-10-15', amount: 93.5, paid: 93.5, on: '2026-10-14', receipt: 'R-1041', status: 'Matched' },
-      { id: 'p2', due: '2026-11-15', amount: 93.5, paid: 93.5, on: '2026-11-15', receipt: 'R-1077', status: 'Matched' },
-      { id: 'p3', due: '2026-12-15', amount: 93.5, paid: 0, on: '', receipt: '', status: 'Missed' },
-      { id: 'p4', due: '2027-01-15', amount: 93.5, paid: 0, on: '', receipt: '', status: 'Due' }
-    ]
+    notes: 'Fictional counsel note: ask the donor to confirm the condition before anyone mentions the pledge outside the firm.'
   }, {
     id: 'GA-028', name: 'Hybrid funding', stage: 'Verification', reviewer: 'Jordan Hale', due: '2027-01-22',
     question: 'Can $250,000 fund the full balance?', assigned: ['counsel','financial'],
@@ -54,8 +49,9 @@ const seed = () => ({
     sources: [{ id: 's1', name: 'Unrestricted capital', type: 'hypothetical', owner: 'Not identified', amount: 250000, onReject: 250000, securitiesOk: true, permitted: 'Any lawful use, if it exists', restrictions: 'None modeled', repayment: 'None modeled', debtCost: 0, expiry: '', status: 'Illustration', evidence: '', sameAs: '' }],
     evidence: [
       { id: 'e1', name: 'Restitution order', kind: 'Order', date: '2023-08-03', owner: 'Counsel', expiry: '', status: 'Verified', versions: [{ v: 1, date: '2026-11-20', note: 'Certified copy', balance: '$446,000.00' }] },
-      { id: 'e2', name: 'Payment ledger', kind: 'Payment ledger', date: '2026-12-01', owner: 'Counsel', expiry: '', status: 'Verified', versions: [{ v: 1, date: '2026-12-01', note: 'Agency statement', balance: '$446,000.00' }] },
-      { id: 'e3', name: 'Treasury price quote', kind: 'Quote', date: '2026-12-08', owner: 'Jordan Hale', expiry: '2026-12-15', status: 'Expired', versions: [{ v: 1, date: '2026-12-08', note: 'Indicative only', balance: '4.00% flat' }] }
+      { id: 'e2', name: 'Balance statement', kind: 'Balance record', date: '2026-12-01', owner: 'Counsel', expiry: '', status: 'Verified', versions: [{ v: 1, date: '2026-12-01', note: 'Agency statement', balance: '$446,000.00' }] },
+      { id: 'e3', name: 'Treasury price quote', kind: 'Quote', date: '2026-12-08', owner: 'Jordan Hale', expiry: '2026-12-15', status: 'Expired', versions: [{ v: 1, date: '2026-12-08', note: 'Indicative only', balance: '4.00% flat' }] },
+      { id: 'e4', proof: true, name: 'Income and expense records', kind: 'Financial record', date: '2026-12-05', owner: 'Client', expiry: '', status: 'Verified', versions: [{ v: 1, date: '2026-12-05', note: 'Pay stubs, bank statements and bills', balance: '' }] }
     ],
     offers: [
       { id: 'o1', type: 'hybrid', name: 'Hybrid plan', now: 50000, rate: 4, years: 20, costs: 0, capital: 250000 },
@@ -68,12 +64,7 @@ const seed = () => ({
       { id: 'r3', kind: 'financial', level: 'High', title: 'Recovery is delayed for the harmed party', evidence: '$396,000 of $446,000 arrives in 20 years.', consequence: 'The delay may weigh against the offer and lowers its value today.', remedy: 'Show present value and timing beside the nominal total.', reviewer: 'Jordan Hale' }
     ],
     legal: ['Can a payment due after supervision ends be part of an accepted plan?', 'Who owns the securities until maturity?'],
-    disputed: [], notes: 'Fictional counsel note: no approach to the payee until a source for the capital is identified.',
-    ledger: [
-      { id: 'p1', due: '2026-11-15', amount: 93.5, paid: 93.5, on: '2026-11-13', receipt: 'R-2210', status: 'Matched' },
-      { id: 'p2', due: '2026-12-15', amount: 93.5, paid: 93.5, on: '2026-12-15', receipt: 'R-2254', status: 'Matched' },
-      { id: 'p3', due: '2027-01-15', amount: 93.5, paid: 0, on: '', receipt: '', status: 'Due' }
-    ]
+    disputed: [], notes: 'Fictional counsel note: no approach to the payee until a source for the capital is identified.'
   }],
   users: [
     { name: 'Casey Park', role: 'Counsel', mfa: 'On', cases: 'GA-027, GA-028', active: true },

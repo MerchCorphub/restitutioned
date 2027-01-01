@@ -185,8 +185,8 @@ ${btn('/contact?topic=general', 'Contact us')}`,
   },
   {
     path: '/rxplan',
-    title: 'Rxplan demo: restitution planning workspace | RestitutionEd™',
-    description: 'Try a demo of Rxplan, a restitution planning workspace for attorneys. Every person, case and figure in it is fictional.',
+    title: 'Rxplan demo: financial capability for restitution | RestitutionEd™',
+    description: 'Try a demo of Rxplan, which helps attorneys work out what a client can afford toward restitution. Every person, case and figure in it is fictional.',
     // The app fills the page, so this page has no footer. Its files are in src/rxplan/.
     app: true,
     body: ({ offline }) => `

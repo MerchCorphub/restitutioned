@@ -18,7 +18,7 @@ All browser checks ran in desktop Chromium, with phone and tablet sizes set by w
 | Site works in a subfolder, as at GitHub's temporary address: pages, links, photos, fonts and contact topics | Pass |
 | Single-file preview opens with no internet connection needed | Pass |
 
-## Rxplan page, added 31 December 2026
+## Rxplan page, updated 1 January 2027
 
 | Check | Result |
 |---|---|
